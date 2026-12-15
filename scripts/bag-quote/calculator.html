@@ -1,0 +1,73 @@
+<section id="bag-quote" aria-labelledby="bq-title" class="mx-auto max-w-6xl px-4">
+  <h2 id="bq-title" class="text-3xl font-extrabold tracking-tight text-forest">按尺寸快速报价</h2>
+  <p class="mt-2 text-soft">覆膜无纺布袋 · 60 g/m² · 含印刷覆膜和制袋费用</p>
+  <div class="bq-panel">
+    <div class="bq-drawing" aria-hidden="true">
+      <svg viewBox="0 0 320 284" fill="none">
+        <defs>
+          <linearGradient id="bq-face" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#56a378"/><stop offset=".56" stop-color="#37875b"/><stop offset="1" stop-color="#25754b"/>
+          </linearGradient>
+          <linearGradient id="bq-fold">
+            <stop stop-color="#184f38"/><stop offset=".48" stop-color="#276344"/><stop offset=".54" stop-color="#1a5137"/><stop offset="1" stop-color="#317d53"/>
+          </linearGradient>
+          <pattern id="bq-weave" width="3" height="3" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r=".6" fill="white" opacity=".22"/>
+          </pattern>
+        </defs>
+        <ellipse cx="163" cy="230" rx="104" ry="10" fill="#164e34" opacity=".08"/>
+        <path d="M151 86V59C151 6 222 4 222 51V80" stroke="#1b573b" stroke-width="10"/>
+        <path d="M61 79L224 93L267 67L104 55Z" fill="#153f2e"/>
+        <path d="M224 93L267 67V202L224 231Z" fill="url(#bq-fold)"/>
+        <path d="M224 231L245 194L267 202" fill="#174d32"/>
+        <path d="M61 79L224 93V231L61 217Z" fill="url(#bq-face)"/>
+        <path d="M61 79L224 93L267 67V202L224 231L61 217Z" fill="url(#bq-weave)"/>
+        <path d="M61 93L224 107L267 81M65 79V213L220 226V93" stroke="#e2f5d0" stroke-opacity=".55" stroke-dasharray="2 2"/>
+        <path d="M102 92V68C102 9 182 17 182 75V99" stroke="#286c49" stroke-width="11"/>
+        <path d="M99 90V68C99 5 185 14 185 75V98" stroke="#8ec59c" stroke-width="1.4"/>
+        <path d="M142 141C120 155 133 174 142 176C151 174 164 155 142 141Z" fill="#e3f4d5"/>
+        <path d="M142 174V185" stroke="#e3f4d5" stroke-width="4" stroke-linecap="round"/>
+        <g stroke="#437357" stroke-width="1.2">
+          <path d="M45 78V215M40 78H50M40 215H50M61 233L224 247M61 228V238M224 242V252M235 244L278 215M232 240L238 248M275 211L281 219"/>
+        </g>
+        <g fill="#174f34" font-size="14" font-weight="600" text-anchor="middle">
+          <text id="bq-label-height" transform="translate(31 146) rotate(-90)">高 35</text>
+          <text id="bq-label-length" transform="translate(140 263) rotate(5)">长 43</text>
+          <text id="bq-label-width" transform="translate(270 248) rotate(-34)">宽 12</text>
+        </g>
+      </svg>
+    </div>
+    <div class="bq-fields">
+      <div class="bq-row">
+        <h3>成品尺寸</h3>
+        <button type="button" id="bq-reset">恢复示例</button>
+      </div>
+      <div class="bq-grid">
+        <label>长（正面）<span><input id="bq-length" value="43" inputmode="decimal" aria-describedby="bq-error">cm</span></label>
+        <label>宽（侧面）<span><input id="bq-width" value="12" inputmode="decimal" aria-describedby="bq-error">cm</span></label>
+        <label>高（袋身）<span><input id="bq-height" value="35" inputmode="decimal" aria-describedby="bq-error">cm</span></label>
+      </div>
+      <div class="bq-row bq-order">
+        <label for="bq-quantity">订购数量</label>
+        <span class="bq-hint">常规款 1,000 个起订</span>
+      </div>
+      <div class="bq-quantity">
+        <span><input id="bq-quantity" value="1000" inputmode="numeric" aria-describedby="bq-error">个</span>
+        <button type="button" data-qty="1000">1,000</button>
+        <button type="button" data-qty="5000">5,000</button>
+        <button type="button" data-qty="10000">10,000</button>
+      </div>
+      <p id="bq-error" role="alert"></p>
+    </div>
+    <div class="bq-result">
+      <div aria-live="polite" aria-atomic="true">
+        <p>预估单价</p>
+        <p class="bq-price"><strong id="bq-unit"></strong> / 个</p>
+        <p class="bq-row bq-total"><span>预估总价</span><strong id="bq-total"></strong></p>
+      </div>
+      <button id="bq-copy" type="button" aria-live="polite">复制报价</button>
+      <a id="bq-apply" href="#quote">带入询价表单 →</a>
+    </div>
+  </div>
+  <p class="bq-note">按成品尺寸估算，袋高不含提手。单价四舍五入到分后计算总价，实际价格以工厂确认为准。</p>
+</section>
