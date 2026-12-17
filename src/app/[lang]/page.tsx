@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import FactoryGallery from "@/components/FactoryGallery";
 import QuickQuote from "@/components/QuickQuote";
-import ZaloIcon from "@/components/ZaloIcon";
+import QuoteContactCard from "@/components/QuoteContactCard";
+import ChatButton from "@/components/ChatButton";
+import { BuyerHero, BuyerNavigation, UseCases, MaterialGuide, SampleGallery, BuyerFaq } from "@/components/BuyingGuide";
+import { getBuyingGuide, quoteLink } from "@/data/buying-guide";
 import { products, formatMoney, type ProductSlug } from "@/data/products";
-import { site } from "@/data/site";
+import { site, titleBrand, contactFor } from "@/data/site";
 import { getDictionary, langAlternates, tpl } from "@/dictionaries";
 
 type LangParams = Promise<{ lang: string }>;
@@ -13,7 +17,10 @@ export async function generateMetadata({ params }: { params: LangParams }): Prom
   const { lang } = await params;
   const dict = getDictionary(lang);
   return {
-    title: dict.meta.home.title,
+    title:
+      lang === "zh" && site.beianName
+        ? { absolute: `${dict.meta.home.title} | ${titleBrand(lang)}` }
+        : dict.meta.home.title,
     description: dict.meta.home.desc,
     alternates: langAlternates(""),
   };
@@ -38,6 +45,7 @@ export default async function Home({ params }: { params: LangParams }) {
   const { lang } = await params;
   const dict = getDictionary(lang);
   const h = dict.home;
+  const guide = getBuyingGuide(lang);
   const productNames = Object.fromEntries(
     products.map((p) => [p.slug, dict.products[p.slug].shortName])
   ) as Record<ProductSlug, string>;
@@ -64,29 +72,20 @@ export default async function Home({ params }: { params: LangParams }) {
               >
                 {h.ctaQuote}
               </Link>
-              <a
-                href={site.zaloUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-full bg-zalo px-7 py-3.5 text-base font-bold text-white transition-colors hover:bg-zalo-dark"
+              <ChatButton
+                lang={lang}
+                className="flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-bold"
               >
-                <ZaloIcon className="h-5 w-5 [--zalo-icon-text:#0068ff]" />
                 {h.ctaZalo}
-              </a>
+              </ChatButton>
             </div>
             <p className="rise-in-2 mt-4 text-sm text-soft">{h.socialProof}</p>
           </div>
-          <div className="rise-in-1">
-            <QuickQuote
-              labels={dict.quote}
-              productNames={productNames}
-              numberLocale={dict.numberLocale}
-              currency={dict.currency}
-              perUnit={dict.perUnit}
-            />
-          </div>
+          <BuyerHero lang={lang} />
         </div>
       </section>
+      <BuyerNavigation lang={lang} />
+      <UseCases lang={lang} />
 
       {/* 3 nhóm sản phẩm */}
       <section className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
@@ -129,24 +128,29 @@ export default async function Home({ params }: { params: LangParams }) {
                   )}
                 </div>
                 <p className="mt-1 text-sm text-soft">{text.bestFor}</p>
-                <p className="mt-3 text-sm text-soft">
-                  {h.fromOnly}{" "}
-                  <span className="text-xl font-extrabold text-leaf">
-                    {formatMoney(p.tiers[p.tiers.length - 1].price, dict.numberLocale, dict.currency)}
-                  </span>
-                  {dict.perUnit}
-                </p>
+                {dict.showPrices && (
+                  <p className="mt-3 text-sm text-soft">
+                    {h.fromOnly}{" "}
+                    <span className="text-xl font-extrabold text-leaf">
+                      {formatMoney(p.tiers[p.tiers.length - 1].price, dict.numberLocale, dict.currency)}
+                    </span>
+                    {dict.perUnit}
+                  </p>
+                )}
               </Link>
             );
           })}
         </div>
       </section>
 
+      <MaterialGuide lang={lang} />
+      <SampleGallery lang={lang} />
+
       {/* Lợi ích */}
       <section className="bg-forest text-white">
         <div className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
           <h2 className="text-3xl font-extrabold tracking-tight">
-            {tpl(h.whyHeading, { name: site.name })}
+            {tpl(h.whyHeading, { name: contactFor(lang).brand })}
           </h2>
           <div className="mt-10 grid gap-8 md:grid-cols-3">
             {h.benefits.map((b, i) => (
@@ -185,21 +189,59 @@ export default async function Home({ params }: { params: LangParams }) {
         </div>
       </section>
 
+      {/* Xưởng thực tế */}
+      <section id="factory" className="mx-auto max-w-6xl px-4 py-14 lg:py-20">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="text-3xl font-extrabold tracking-tight text-forest">
+              {h.factoryHeading}
+            </h2>
+            <p className="mt-2 text-soft">{h.factorySub}</p>
+          </div>
+          <Link
+            href={`/${lang}/gioi-thieu`}
+            className="text-sm font-semibold text-leaf hover:underline"
+          >
+            {h.factoryLink}
+          </Link>
+        </div>
+        <div className="mt-8">
+          <FactoryGallery captions={h.factoryShots} />
+        </div>
+      </section>
+
+      <BuyerFaq lang={lang} />
+
+      <section className="border-t border-line bg-mint/50">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-20">
+          <div>
+            <h2 className="text-3xl font-extrabold tracking-tight text-forest">{guide.quoteTitle}</h2>
+            <p className="mt-3 leading-relaxed text-soft">{guide.quoteSub}</p>
+            <ul className="mt-5 space-y-3">
+              {guide.quoteChecklist.map((item) => <li key={item} className="flex gap-3 text-sm text-forest"><span className="text-leaf" aria-hidden="true">✓</span>{item}</li>)}
+            </ul>
+            <Link href={quoteLink(lang)} className="mt-6 inline-flex items-center gap-2 font-semibold text-leaf hover:underline">{h.ctaForm}<span aria-hidden="true">↗</span></Link>
+          </div>
+          {dict.showPrices ? (
+            <QuickQuote labels={dict.quote} productNames={productNames} numberLocale={dict.numberLocale} currency={dict.currency} perUnit={dict.perUnit} />
+          ) : (
+            <QuoteContactCard lang={lang} labels={dict.quote} callLabel={dict.floating.callNow} />
+          )}
+        </div>
+      </section>
+
       {/* CTA cuối trang */}
       <section className="bg-mint">
         <div className="mx-auto max-w-3xl px-4 py-14 text-center lg:py-16">
           <h2 className="text-3xl font-extrabold tracking-tight text-forest">{h.ctaHeading}</h2>
           <p className="mt-3 text-soft">{h.ctaSub}</p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-            <a
-              href={site.zaloUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-full bg-zalo px-8 py-3.5 font-bold text-white transition-colors hover:bg-zalo-dark"
+            <ChatButton
+              lang={lang}
+              className="flex items-center justify-center gap-2 rounded-full px-8 py-3.5 font-bold"
             >
-              <ZaloIcon className="h-5 w-5 [--zalo-icon-text:#0068ff]" />
-              {tpl(h.ctaZaloFull, { phone: site.phone })}
-            </a>
+              {tpl(h.ctaZaloFull, { phone: contactFor(lang).phone })}
+            </ChatButton>
             <Link
               href={`/${lang}/lien-he`}
               className="flex items-center justify-center rounded-full border-2 border-leaf px-8 py-3.5 font-bold text-leaf transition-colors hover:bg-leaf hover:text-white"

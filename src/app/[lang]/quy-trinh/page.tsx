@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ZaloIcon from "@/components/ZaloIcon";
-import { site } from "@/data/site";
+import ChatButton from "@/components/ChatButton";
+import { contactFor } from "@/data/site";
 import { getDictionary, langAlternates, tpl } from "@/dictionaries";
 
 type LangParams = Promise<{ lang: string }>;
@@ -54,15 +54,12 @@ export default async function ProcessPage({ params }: { params: LangParams }) {
         <div className="mt-12 rounded-2xl bg-forest p-6 text-center text-white sm:p-8">
           <h2 className="text-2xl font-extrabold">{t.ctaHeading}</h2>
           <p className="mt-2 text-sm text-mint-deep">{t.ctaSub}</p>
-          <a
-            href={site.zaloUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-zalo px-8 py-3.5 font-bold text-white transition-colors hover:bg-zalo-dark"
+          <ChatButton
+            lang={lang}
+            className="mt-5 inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 font-bold"
           >
-            <ZaloIcon className="h-5 w-5 [--zalo-icon-text:#0068ff]" />
-            {tpl(t.ctaBtn, { phone: site.phone })}
-          </a>
+            {tpl(t.ctaBtn, { phone: contactFor(lang).phone })}
+          </ChatButton>
         </div>
       </section>
 

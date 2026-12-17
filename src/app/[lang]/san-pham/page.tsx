@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import PatternMarquee from "@/components/PatternMarquee";
-import ZaloIcon from "@/components/ZaloIcon";
+import ChatButton from "@/components/ChatButton";
+import { MaterialGuide, BuyerFaq } from "@/components/BuyingGuide";
+import { quoteLink } from "@/data/buying-guide";
 import { products, formatMoney } from "@/data/products";
-import { site } from "@/data/site";
 import { getDictionary, langAlternates, tpl } from "@/dictionaries";
 
 type LangParams = Promise<{ lang: string }>;
@@ -58,7 +59,7 @@ export default async function ProductsPage({ params }: { params: LangParams }) {
             <section
               key={p.slug}
               id={p.slug}
-              className="scroll-mt-24 grid gap-8 lg:grid-cols-[320px_1fr]"
+              className="scroll-mt-24 grid grid-cols-1 gap-8 lg:grid-cols-[320px_minmax(0,1fr)]"
             >
               <div>
                 <div className="overflow-hidden rounded-2xl">
@@ -70,15 +71,12 @@ export default async function ProductsPage({ params }: { params: LangParams }) {
                     className="h-auto w-full"
                   />
                 </div>
-                <a
-                  href={site.zaloUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 flex items-center justify-center gap-2 rounded-full bg-zalo py-3 font-bold text-white transition-colors hover:bg-zalo-dark"
+                <Link
+                  href={quoteLink(lang, { product: p.slug })}
+                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-leaf px-3 py-3 font-bold text-white transition-colors hover:bg-leaf-dark"
                 >
-                  <ZaloIcon className="h-5 w-5 [--zalo-icon-text:#0068ff]" />
                   {tpl(t.quoteBtn, { product: text.shortName })}
-                </a>
+                </Link>
               </div>
 
               <div>
@@ -104,42 +102,68 @@ export default async function ProductsPage({ params }: { params: LangParams }) {
                   <Spec label={t.specColors} items={text.colors} inline />
                 </div>
 
-                <div className="mt-6 overflow-x-auto rounded-xl border border-line">
-                  <table className="w-full min-w-[420px] text-left text-sm">
-                    <caption className="sr-only">{tpl(t.tableCaption, { product: text.name })}</caption>
-                    <thead>
-                      <tr className="bg-mint text-forest">
-                        <th scope="col" className="px-4 py-3 font-bold">{t.thQty}</th>
-                        <th scope="col" className="px-4 py-3 font-bold">{t.thUnit}</th>
-                        <th scope="col" className="px-4 py-3 font-bold">{t.thTotal}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {p.tiers.map((tier, i) => (
-                        <tr key={tier.quantity} className={i % 2 ? "bg-mint/40" : "bg-white"}>
-                          <td className="px-4 py-3 font-semibold text-forest">
-                            {tier.quantity.toLocaleString(dict.numberLocale)} {dict.unitWord}
-                            {i === p.tiers.length - 1 && (
-                              <span className="ml-1 text-xs font-medium text-leaf">{t.bestPrice}</span>
-                            )}
-                          </td>
-                          <td className="px-4 py-3 font-extrabold text-leaf">{fmt(tier.price)}</td>
-                          <td className="px-4 py-3 text-soft">{fmt(tier.price * tier.quantity)}</td>
+                {dict.showPrices && (
+                  <div className="mt-6 overflow-x-auto rounded-xl border border-line">
+                    <table className="w-full min-w-[420px] text-left text-sm">
+                      <caption className="sr-only">{tpl(t.tableCaption, { product: text.name })}</caption>
+                      <thead>
+                        <tr className="bg-mint text-forest">
+                          <th scope="col" className="px-4 py-3 font-bold">{t.thQty}</th>
+                          <th scope="col" className="px-4 py-3 font-bold">{t.thUnit}</th>
+                          <th scope="col" className="px-4 py-3 font-bold">{t.thTotal}</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                      </thead>
+                      <tbody>
+                        {p.tiers.map((tier, i) => (
+                          <tr key={tier.quantity} className={i % 2 ? "bg-mint/40" : "bg-white"}>
+                            <td className="px-4 py-3 font-semibold text-forest">
+                              {tier.quantity.toLocaleString(dict.numberLocale)} {dict.unitWord}
+                              {i === p.tiers.length - 1 && (
+                                <span className="ml-1 text-xs font-medium text-leaf">{t.bestPrice}</span>
+                              )}
+                            </td>
+                            <td className="px-4 py-3 font-extrabold text-leaf">{fmt(tier.price)}</td>
+                            <td className="px-4 py-3 text-soft">{fmt(tier.price * tier.quantity)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
                 <p className="mt-2 text-xs text-soft">{t.footnote}</p>
               </div>
 
-              <div className="lg:col-span-2">
+              <div className="min-w-0 lg:col-span-2">
                 <PatternMarquee slug={p.slug} title={t.examplesTitle} note={t.examplesNote} />
               </div>
             </section>
           );
         })}
       </div>
+
+      <MaterialGuide lang={lang} />
+
+      <section id="showcase" className="mx-auto max-w-6xl px-4 py-12 lg:py-16">
+        <h2 className="text-2xl font-extrabold tracking-tight text-forest">
+          {t.showcaseHeading}
+        </h2>
+        <p className="mt-2 text-soft">{t.showcaseSub}</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {t.showcaseAlts.map((alt, i) => (
+            <div key={alt} className="group overflow-hidden rounded-xl">
+              <Image
+                src={`/showcase/showcase-${String(i + 1).padStart(2, "0")}.jpg`}
+                alt={alt}
+                width={1200}
+                height={1600}
+                className="h-auto w-full transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <BuyerFaq lang={lang} />
 
       <section className="bg-mint">
         <div className="mx-auto max-w-3xl px-4 py-12 text-center">
@@ -148,15 +172,12 @@ export default async function ProductsPage({ params }: { params: LangParams }) {
           </h2>
           <p className="mt-2 text-soft">{t.undecidedSub}</p>
           <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
-            <a
-              href={site.zaloUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-full bg-zalo px-8 py-3.5 font-bold text-white transition-colors hover:bg-zalo-dark"
+            <ChatButton
+              lang={lang}
+              className="flex items-center justify-center gap-2 rounded-full px-8 py-3.5 font-bold"
             >
-              <ZaloIcon className="h-5 w-5 [--zalo-icon-text:#0068ff]" />
               {t.undecidedZalo}
-            </a>
+            </ChatButton>
             <Link
               href={`/${lang}/quy-trinh`}
               className="flex items-center justify-center rounded-full border-2 border-leaf px-8 py-3.5 font-bold text-leaf transition-colors hover:bg-leaf hover:text-white"

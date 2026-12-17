@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 内部核价文件、凭据与可能含有历史报价的站点快照
+/.private/
+/scripts/bag-quote/
+/scripts/storefront/__pycache__/
+/reports/quotation/
+/reports/moq5000/
+/reports/nanfu-ui-20261216/
+/reports/bag-quote-20261216/

@@ -1,0 +1,255 @@
+/* Chinese homepage. All content is visible before enhancement. */
+:root {
+  --nf-ease: cubic-bezier(.22,.72,.18,1);
+  --nf-paper: #fcfbf7;
+  --nf-brass: #926d35;
+}
+body { background:var(--nf-paper) }
+header.sticky { background:rgb(255 254 251 / 94%); backdrop-filter:blur(16px) }
+header .nf-nav, header .nf-nav:hover, header .nf-nav[aria-current] { font-weight:550 }
+header .nf-nav:after {
+  content:""; position:absolute; left:6%; right:6%; bottom:15px; height:1.5px;
+  background:var(--nf-gold); transform:scaleX(0)
+}
+header .nf-nav[aria-current]:after, header .nf-nav:hover:after { transform:scaleX(1) }
+header button[data-wechat], main button[data-wechat], main a.rounded-full { border-radius:5px }
+main :focus-visible, header :focus-visible { outline:2px solid #b48637; outline-offset:4px }
+.nf-hero { isolation:isolate; background:linear-gradient(115deg,#fdfaf3,#f5eddf 44%,#e8d5be 78%) }
+.nf-hero:before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(55deg,#e0c3991f 13%,transparent 25%,#fff8 42%,transparent 54%);
+}
+.nf-hero>.nf-wrap { min-height:39.6vw }
+.nf-story { padding:clamp(32px,4.5vw,86px) 0; margin:0 }
+.nf-story .nf-kicker { color:#84602f; font-weight:500; gap:1em; letter-spacing:.19em; margin-bottom:1.4em }
+.nf-story .nf-kicker:before { display:none }
+.nf-story .nf-kicker svg { width:3.3em; height:auto; color:#a1814a }
+.nf-story .nf-kicker i { width:1px; height:.9em; transform:rotate(22deg); background:#b39971 }
+.nf-story h1 { font-size:clamp(38px,4.52vw,74px); font-weight:750; line-height:1.26; letter-spacing:.058em }
+.nf-story h1 .nf-line, .nf-story h1 .nf-line>span { display:block; color:inherit }
+.nf-line { overflow:hidden; white-space:nowrap }
+.nf-story h1+p { font-size:clamp(14px,1.22vw,19px); line-height:1.9; margin:1.1em 0 1.8em }
+.nf-story .nf-actions { gap:clamp(15px,2vw,34px) }
+.nf-story .nf-btn { border-radius:5px; letter-spacing:.055em }
+.nf-story .nf-btn:first-child { background:#153f30; padding-inline:1.75em; box-shadow:0 5px 14px #153d3012 }
+.nf-story .nf-outline { border:0; border-radius:0; padding-inline:2px; position:relative }
+.nf-story .nf-outline:after {
+  content:""; position:absolute; bottom:4px; left:2px; right:2px; height:1px; background:#244c3e66;
+}
+.nf-story .nf-outline:hover { background:transparent }
+.nf-story .nf-outline:hover:after { background:currentColor }
+.nf-story .nf-btn:first-child:hover { background:#225c46; box-shadow:0 7px 20px #153d3026 }
+.nf-stage {
+  position:absolute; inset:0 0 0 auto; width:59.4%; overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent,#000 15%);
+}
+.nf-frame, .nf-process-photos { touch-action:pan-y pinch-zoom }
+.nf-frame { position:absolute; inset:0; transform-origin:0 0 }
+.nf-stage .nf-hero-img {
+  position:absolute; inset:0; height:100%; width:100%; object-fit:cover;
+  object-position:50% 22%; mask-image:none; transform-origin:50% 15%;
+}
+.nf-frame[data-view="print"] { transform:translate(-8%,-100%) scale(2.18) }
+.nf-frame[data-view="handle"] { transform:translate(-112%,0) scale(2.48) }
+.nf-views {
+  display:flex; align-items:center; position:absolute; bottom:5.5%; right:max(9%,96px);
+  background:#fffaf0eb; border:1px solid #fffc; padding:3px;
+  border-radius:40px; box-shadow:0 4px 22px #5139181a; backdrop-filter:blur(10px);
+  font-weight:500; font-size:13px; color:#38483f; isolation:isolate
+}
+.nf-views:before {
+  content:""; position:absolute; inset:3px; width:calc((100% - 6px)/3);
+  border-radius:inherit; background:var(--nf); z-index:-1; transform:translateX(var(--view-shift,0%));
+}
+.nf-views button { width:4.8em; height:35px; letter-spacing:.08em; border-radius:40px }
+.nf-views button[aria-pressed=true] { color:white }
+.nf-views button[aria-pressed=false]:hover { color:#714819; text-decoration:underline; text-underline-offset:4px }
+.nf-numbers { background:linear-gradient(110deg,#15392f,#1c4738 52%,#12372d); color:#fff9ec }
+.nf-numbers .nf-wrap { padding-block:clamp(23px,2.15vw,38px) }
+.nf-numbers .nf-wrap>div+div:before { background:#d5c99f52; height:70% }
+.nf-numbers svg { color:#e0c992 }
+.nf-numbers b { display:inline-block; letter-spacing:.025em }
+.nf-numbers small { color:#d9e3d7 }
+.nf-block h2, #buying-faq h2, main .bg-mint h2 {
+  font-family:var(--nf-serif); font-weight:750; font-size:clamp(29px,2.7vw,44px);
+  letter-spacing:.055em; line-height:1.38
+}
+.nf-block .nf-kicker, #buying-faq .nf-kicker { letter-spacing:.2em; font-size:11px; color:var(--nf-brass) }
+.nf-more { gap:12px; letter-spacing:.04em }
+.nf-photo { border-radius:5px; aspect-ratio:1; background:#f0efe9 }
+.nf-photo img { transform:scale(.92) }
+.nf-tile:hover img { transform:scale(.99) }
+.nf-photo i { background:#fffdf7; border:1px solid #15392f14 }
+.nf-meta { margin-top:17px }
+.nf-meta strong { letter-spacing:.05em }
+.nf-meta span { letter-spacing:.075em; font-size:12px }
+.nf-palette { background:#f1efe6; border-radius:5px; padding-block:24px }
+.nf-palette:hover { background:#eeebdf }
+.nf-dots i { border-color:#f1efe6 }
+.nf-making { background:#f0f1ea }
+.nf-making .nf-split { grid-template-columns:1.18fr 1fr; gap:6%; padding-block:var(--nf-gap) }
+.nf-process-photos { position:relative; overflow:hidden; aspect-ratio:1.55; border-radius:5px; background:#e2e4db }
+.nf-process-photos img {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:0; opacity:0
+}
+.nf-process-photos img[aria-hidden=false] { opacity:1; z-index:1 }
+.nf-process-text h2+p { margin:14px 0 22px; text-wrap:pretty }
+.nf-steps { display:grid; grid-template-columns:repeat(4,1fr); position:relative; border-bottom:1px solid #c9d0c5 }
+.nf-steps:after {
+  content:""; position:absolute; left:0; bottom:-1px; height:2px; width:25%;
+  background:var(--nf-brass); transform:translateX(var(--view-shift,0%))
+}
+.nf-steps button { padding:8px 0 11px; text-align:left; font-size:15px; color:#53675b }
+.nf-steps button span { display:block; font:italic 17px Georgia,serif; color:var(--nf-brass); margin-bottom:5px }
+.nf-steps button:hover, .nf-steps button[aria-pressed=true] { color:var(--nf); font-weight:650 }
+.nf-step-note { font-size:14px; line-height:1.8; margin:16px 0 20px; color:#475e52; min-height:3.6em }
+#buying-faq { padding-block:var(--nf-gap) }
+#buying-faq summary { font-weight:550; letter-spacing:.02em }
+#buying-faq summary:hover, #buying-faq details[open] summary { color:#84602f }
+#buying-faq details[open] summary span { rotate:45deg }
+main .bg-mint { background:linear-gradient(118deg,#ede5d5,#f8f4e9 45%,#eee6d4) }
+main .bg-mint a.rounded-full { border-width:1px }
+footer.bg-forest { background:#10372b }
+@media (min-width:1700px) {
+  .nf-hero>.nf-wrap { min-height:calc(32vw + 124px) }
+  .nf-stage { width:calc(48% + 186px) }
+  .nf-story { margin-left:min(0px,975px - 50vw) }
+}
+@media (max-width:1170px) and (min-width:761px) {
+  .nf-story { padding-block:3.4vw }
+  .nf-story h1 { font-size:4.65vw }
+  .nf-story .nf-kicker { font-size:1.24vw; margin-bottom:1.1em }
+  .nf-story h1+p { font-size:clamp(13px,1.4vw,16px); margin:.85em 0 1.4em }
+  .nf-story .nf-btn { height:44px; font-size:clamp(13px,1.36vw,15px); gap:7px }
+  .nf-story .nf-btn:first-child { padding-inline:1.15em }
+  .nf-stage { mask-image:linear-gradient(90deg,transparent,#000 11%) }
+  .nf-making .nf-split { gap:4%; grid-template-columns:1fr 1fr }
+  .nf-process-photos { aspect-ratio:1.24 }
+}
+@media (max-width:1023px) {
+  .nf-views { right:6% }
+}
+@media (max-width:900px) {
+  .nf-making .nf-split { grid-template-columns:1fr; gap:28px }
+  .nf-process-photos { aspect-ratio:16/9 }
+  .nf-views { font-size:12px; padding:3px }
+  .nf-views button { width:4.2em }
+  .nf-step-note { min-height:1.8em }
+}
+@media (max-width:760px) {
+  .nf-hero { background:linear-gradient(130deg,#fffbf4,#f6eddf 56%,#f1e2ce) }
+  .nf-hero>.nf-wrap { min-height:auto }
+  .nf-story { padding:30px 0 20px }
+  .nf-story .nf-kicker { margin-bottom:12px; font-size:12px }
+  .nf-story h1 { font-size:clamp(34px,10.15vw,54px); letter-spacing:.05em }
+  .nf-story h1+p { margin:12px 0 19px; font-size:14px; line-height:1.8 }
+  .nf-story .nf-actions { gap:22px }
+  .nf-story .nf-btn { font-size:14px }
+  .nf-story .nf-btn:first-child { padding-inline:1.32em }
+  .nf-stage { position:relative; width:100%; aspect-ratio:1.5; mask-image:none }
+  .nf-views { bottom:5%; right:5%; box-shadow:0 1px 10px #3120091a }
+  .nf-views button { width:4em; height:32px }
+  .nf-numbers .nf-wrap { padding-block:22px; gap:22px 0 }
+  .nf-numbers p { font-size:12px }
+  .nf-numbers small { letter-spacing:.03em; font-size:11px }
+  .nf-block h2, #buying-faq h2, main .bg-mint h2 { font-size:26px }
+  .nf-more { gap:6px; font-size:14px }
+  .nf-meta { margin-top:10px }
+  .nf-block .nf-kicker, #buying-faq .nf-kicker { font-size:10px }
+  .nf-palette { padding:18px 12px }
+  .nf-making .nf-split { gap:24px }
+  .nf-steps button { font-size:14px }
+  .nf-step-note { min-height:3.6em }
+  .nf-process-text h2+p { margin:10px 0 12px }
+  #buying-faq { gap:22px }
+  #buying-faq summary { padding-block:16px; font-size:15px }
+  main .bg-mint>div { padding:38px var(--nf-inset) }
+  main .bg-mint h2, main .bg-mint p { text-wrap:balance }
+  main .bg-mint h2 { font-size:clamp(22px,6vw,28px); letter-spacing:.02em }
+  main .bg-mint p { font-size:14px }
+  footer .text-center { padding-inline:5vw; text-wrap:balance; line-height:1.75 }
+}
+@media (min-width:520px) and (max-width:760px) {
+  .nf-story { text-align:center; padding-block:34px }
+  .nf-story .nf-kicker, .nf-story .nf-actions { justify-content:center }
+  .nf-line+.nf-line { padding-left:1em }
+}
+@media (max-width:370px) {
+  .nf-views { right:3% }
+  .nf-views button { width:3.7em }
+  .nf-story .nf-actions { gap:14px }
+  .nf-story .nf-btn { font-size:13px }
+  .nf-story .nf-btn:first-child { padding-inline:1em }
+  .nf-numbers .nf-wrap>div { padding-left:2vw }
+  .nf-steps button { font-size:13px }
+}
+
+/* A single entrance, followed by motion only when scrolling or interacting. */
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes nf-enter {
+    from { opacity:0; transform:translateY(17px) }
+    to { opacity:1; transform:translateY(0) }
+  }
+  @keyframes nf-unveil {
+    from { transform:translateY(102%) }
+    to { transform:translateY(0) }
+  }
+  @keyframes nf-camera {
+    from { transform:scale(1.07) }
+    to { transform:scale(1) }
+  }
+  @keyframes nf-draw {
+    from { stroke-dashoffset:1 }
+    to { stroke-dashoffset:0 }
+  }
+  @keyframes nf-light {
+    from { transform:translateX(-32%); opacity:0 }
+    to { transform:translateX(0); opacity:1 }
+  }
+  .nf-hero:before { animation:nf-light 3.6s var(--nf-ease) both }
+  .nf-story .nf-kicker { animation:nf-enter .65s var(--nf-ease) both }
+  .nf-story .nf-kicker path { stroke-dasharray:1; animation:nf-draw 1.4s ease-out both }
+  .nf-line>span { animation:nf-unveil .86s var(--nf-ease) backwards }
+  .nf-line+.nf-line>span { animation-delay:.11s }
+  .nf-story h1+p { animation:nf-enter .75s .22s var(--nf-ease) backwards }
+  .nf-story .nf-actions { animation:nf-enter .75s .32s var(--nf-ease) backwards }
+  .nf-frame.is-ready .nf-hero-img { animation:nf-camera 3.2s var(--nf-ease) backwards }
+  .nf-frame { transition:transform 1.05s cubic-bezier(.36,.04,.16,1) }
+  .nf-views { animation:nf-enter .75s .45s var(--nf-ease) backwards }
+  .nf-views:before,.nf-steps:after { transition:transform .48s var(--nf-ease) }
+  .nf-views button,.nf-steps button { transition:color .25s }
+  header .nf-nav:after { transition:transform .3s var(--nf-ease) }
+  header button[data-wechat], .nf-story .nf-btn, main .bg-mint button, .nf-photo i, .nf-palette {
+    transition:background-color .28s, transform .36s var(--nf-ease), color .28s, box-shadow .36s
+  }
+  .nf-process-photos img { transition:opacity .55s,transform .9s var(--nf-ease) }
+  .nf-process-photos img[aria-hidden=true] { transform:scale(1.04) }
+  .nf-step-note p:not([hidden]), #buying-faq details[open] p, header nav[aria-label=menu] { animation:nf-enter .38s var(--nf-ease) }
+  .nf-tile .nf-photo img { transition:transform .75s var(--nf-ease) }
+  .nf-dots i { transition:transform .42s var(--nf-ease) }
+  .nf-dots i:nth-child(2) { transition-delay:35ms }
+  .nf-dots i:nth-child(3) { transition-delay:70ms }
+  .nf-dots i:nth-child(4) { transition-delay:105ms }
+  .nf-dots i:nth-child(5) { transition-delay:140ms }
+  .nf-dots i:nth-child(6) { transition-delay:175ms }
+  .nf-palette svg { transition:transform .35s var(--nf-ease) }
+  @media (hover:hover) {
+    .nf-story .nf-btn:hover,header button[data-wechat]:hover,main .bg-mint button:hover { transform:translateY(-2px) }
+    .nf-tile:hover i { transform:translate(1px,-2px) }
+    .nf-palette:hover .nf-dots i { transform:translateY(-4px) }
+    .nf-palette:hover svg { transform:translateX(5px) }
+  }
+  @supports (animation-timeline:scroll()) {
+    @keyframes nf-read { from { transform:scaleX(0) } to { transform:scaleX(1) } }
+    header.sticky:after {
+      content:""; position:absolute; bottom:-1px; left:0; width:100%; height:2px;
+      background:#b5945c; transform-origin:left; animation:nf-read linear both; animation-timeline:scroll(root);
+    }
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto }
+  body *,body *:before,body *:after { transition:none!important; animation:none!important }
+  .nf-tile:hover img { transform:scale(.92) }
+  .nf-more:hover svg,.nf-btn:not(.nf-outline):hover svg { transform:none }
+}

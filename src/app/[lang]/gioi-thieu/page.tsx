@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ZaloIcon from "@/components/ZaloIcon";
-import { site } from "@/data/site";
+import FactoryGallery from "@/components/FactoryGallery";
+import ChatButton from "@/components/ChatButton";
+import SalesContact from "@/components/SalesContact";
+import { contactFor } from "@/data/site";
 import { getDictionary, langAlternates, tpl } from "@/dictionaries";
 
 type LangParams = Promise<{ lang: string }>;
@@ -26,14 +28,15 @@ export default async function AboutPage({ params }: { params: LangParams }) {
       <section className="bg-mint">
         <div className="mx-auto max-w-6xl px-4 py-10 lg:py-14">
           <p className="text-sm font-bold uppercase tracking-wider text-leaf">
-            {tpl(t.eyebrow, { name: site.name })}
+            {tpl(t.eyebrow, { name: contactFor(lang).brand })}
           </p>
           <h1 className="mt-2 max-w-3xl text-3xl font-extrabold tracking-tight text-forest sm:text-4xl">
             {t.heading}
           </h1>
           <p className="mt-4 max-w-2xl leading-relaxed text-soft">
-            {tpl(t.sub, { name: site.name, year: site.founded })}
+            {tpl(t.sub, { name: contactFor(lang).brand })}
           </p>
+          <SalesContact lang={lang} className="mt-6 max-w-md" />
         </div>
       </section>
 
@@ -57,13 +60,24 @@ export default async function AboutPage({ params }: { params: LangParams }) {
           ))}
         </div>
 
+        <h2
+          id="factory"
+          className="mt-14 text-2xl font-extrabold tracking-tight text-forest"
+        >
+          {dict.home.factoryHeading}
+        </h2>
+        <p className="mt-2 text-soft">{dict.home.factorySub}</p>
+        <div className="mt-6">
+          <FactoryGallery captions={dict.home.factoryShots} />
+        </div>
+
         <div className="mt-14 rounded-2xl border border-line p-6 sm:p-8">
           <h2 className="text-2xl font-extrabold tracking-tight text-forest">{t.whyHeading}</h2>
           <p className="mt-3 max-w-3xl leading-relaxed text-soft">{t.whyBody}</p>
           <p className="mt-3 text-sm font-semibold text-forest">
             {t.visit1}
-            <span className="text-leaf">{site.address}</span>
-            {tpl(t.visit2, { hours: site.workingHours })}
+            <span className="text-leaf">{contactFor(lang).address}</span>
+            {tpl(t.visit2, { hours: contactFor(lang).workingHours })}
           </p>
         </div>
       </section>
@@ -73,15 +87,12 @@ export default async function AboutPage({ params }: { params: LangParams }) {
           <h2 className="text-2xl font-extrabold tracking-tight">{t.ctaHeading}</h2>
           <p className="mt-2 text-sm text-mint-deep">{t.ctaSub}</p>
           <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
-            <a
-              href={site.zaloUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-full bg-zalo px-8 py-3.5 font-bold text-white transition-colors hover:bg-zalo-dark"
+            <ChatButton
+              lang={lang}
+              className="flex items-center justify-center gap-2 rounded-full px-8 py-3.5 font-bold"
             >
-              <ZaloIcon className="h-5 w-5 [--zalo-icon-text:#0068ff]" />
               {t.ctaZalo}
-            </a>
+            </ChatButton>
             <Link
               href={`/${lang}/san-pham`}
               className="flex items-center justify-center rounded-full border-2 border-white px-8 py-3.5 font-bold text-white transition-colors hover:bg-white hover:text-forest"

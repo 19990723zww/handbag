@@ -7,6 +7,7 @@ export const vi = {
   currency: "đ",
   perUnit: "/cái",
   unitWord: "cái",
+  showPrices: true,
 
   meta: {
     defaultTitle: "Sản xuất túi vải không dệt in logo giá xưởng",
@@ -172,6 +173,18 @@ export const vi = {
       ["Sản xuất & giao hàng", "7–14 ngày, giao tận nơi toàn quốc"],
     ],
     viewProcess: "Xem quy trình chi tiết →",
+    factoryHeading: "Hình ảnh thực tế tại xưởng",
+    factorySub: "Dây chuyền sản xuất, xưởng may và kho hàng — chụp trực tiếp tại nhà máy.",
+    factoryLink: "Tìm hiểu thêm về xưởng →",
+    factoryShots: [
+      "Xưởng may — hoàn thiện từng chiếc túi",
+      "Dây chuyền sản xuất túi tự động",
+      "Máy cắt & ép nhiệt tự động",
+      "Kho vải không dệt in sẵn",
+      "Cuộn vải trên dây chuyền in",
+      "Kiểm tra chất lượng từng sản phẩm",
+      "Xưởng thiết bị & lắp ráp",
+    ],
     ctaHeading: "Gửi logo hôm nay — nhận mockup trong 3 ngày làm việc",
     ctaSub: "Báo giá miễn phí, không ràng buộc. Chat trực tiếp với xưởng, không qua sale trung gian.",
     ctaZaloFull: "Chat Zalo: {phone}",
@@ -202,6 +215,18 @@ export const vi = {
     undecidedProcess: "Xem quy trình đặt hàng",
     examplesTitle: "Mẫu hoa văn in sẵn",
     examplesNote: "In chuyển nhiệt full màu, hoa văn phủ kín túi — chọn mẫu có sẵn hoặc gửi thiết kế riêng của bạn.",
+    showcaseHeading: "Ảnh chụp sản phẩm thực tế",
+    showcaseSub: "Túi thành phẩm từ xưởng — màu sắc và chất vải đúng như hình.",
+    showcaseAlts: [
+      "Túi hồng in chữ HELLO cho shop thời trang",
+      "Túi xanh lá in nơ trên tay khách hàng",
+      "Túi vân dệt màu nâu cao cấp",
+      "Túi xanh lá cỡ lớn chụp trên phố",
+      "Túi đỏ và xanh lá trao cho khách",
+      "Bộ ba túi xanh in hình gấu",
+      "Túi nâu tông trầm phong cách tối giản",
+      "Bộ túi xanh xám in chữ theo thiết kế",
+    ],
   },
 
   processPage: {
@@ -262,7 +287,7 @@ export const vi = {
   aboutPage: {
     eyebrow: "Về {name}",
     heading: "Chúng tôi là xưởng sản xuất — không phải đơn vị trung gian",
-    sub: "Từ năm {year}, {name} sản xuất túi vải không dệt trực tiếp tại xưởng của mình. Bạn làm việc thẳng với người đứng máy: giá gốc tại xưởng, chỉnh sửa nhanh, chịu trách nhiệm đến chiếc túi cuối cùng.",
+    sub: "{name} sản xuất túi vải không dệt trực tiếp tại xưởng của mình. Bạn làm việc thẳng với người đứng máy: giá gốc tại xưởng, chỉnh sửa nhanh, chịu trách nhiệm đến chiếc túi cuối cùng.",
     stats: [
       ["10+", "năm sản xuất túi vải không dệt"],
       ["50.000", "túi / tháng công suất tối đa"],

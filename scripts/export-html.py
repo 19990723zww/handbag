@@ -23,7 +23,6 @@ import urllib.request
 BASE = "http://localhost:3000"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "html-version"
-QUOTE = ROOT / "scripts" / "bag-quote"
 FROM_OUT = "--from-out" in sys.argv
 LANGS = ["vi", "en", "zh"]
 PAGES = {
@@ -116,14 +115,10 @@ def inline_css(href: str) -> str:
     return CSS_CACHE[href]
 
 
-def build_runtime_js(products, site, strings, extra_js="") -> str:
-    return (
-        "<script>\n(function(){\n"
-        f"var DATA={json.dumps(products)};\n"
-        f"var SITE={json.dumps(site, ensure_ascii=False)};\n"
-        f"var T={json.dumps(strings, ensure_ascii=False)};\n"
-        + r"""
-function fmt(n){return n.toLocaleString(T.numberLocale)+T.currency}
+def build_runtime_js(products, site, strings) -> str:
+    tiers = ""
+    if products:
+        tiers = f"var DATA={json.dumps(products)};\n" + r"""function fmt(n){return n.toLocaleString(T.numberLocale)+T.currency}
 
 // ---- 估价器 ----
 var sel=document.getElementById('qq-product');
@@ -149,6 +144,13 @@ if(sel){
   sel.addEventListener('change',upd);
 }
 
+"""
+    return (
+        "<script>\n(function(){\n"
+        f"var SITE={json.dumps(site, ensure_ascii=False)};\n"
+        f"var T={json.dumps(strings, ensure_ascii=False)};\n"
+        + tiers
+        + r"""
 // ---- 微信联系（保留中文页的真实联系方式） ----
 function copyText(value){
   if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(value);
@@ -271,31 +273,9 @@ if(nameEl){
   });
 }
 """
-        + extra_js
         + """})();
 </script>"""
     )
-
-
-def add_bag_quote(html: str, page: str) -> str:
-    """人民币报价仅用于中文站，内联资源以便离线打开。"""
-    if page == "san-pham":
-        link = (
-            '<a href="lien-he.html#bag-quote" class="rounded-full bg-leaf px-4 py-1.5 '
-            'text-sm font-semibold text-white hover:bg-leaf-dark">按尺寸快速报价 →</a>'
-        )
-        return html.replace('</nav></div></section>', link + '</nav></div></section>', 1)
-
-    css = (QUOTE / "calculator.css").read_text()
-    section = (QUOTE / "calculator.html").read_text()
-    html = html.replace("</head>", f"<style>\n{css}</style></head>", 1)
-    if page == "index":
-        html = html.replace(
-            'href="../zh/lien-he.html">获取报价</a>',
-            'href="#bag-quote">按尺寸报价</a>', 1
-        )
-        return html.replace('<section id="applications"', section + '<section id="applications"', 1)
-    return html.replace('</section>', '</section>' + section, 1)
 
 
 def process(html: str, runtime_js: str) -> str:
@@ -354,19 +334,12 @@ def main():
         strings = extract_strings(lang)
         for name, route in PAGES.items():
             html = fetch(f"{BASE}/{lang}{route}").decode()
-            calculator = lang == "zh" and name in ("index", "lien-he")
-            extra_js = (QUOTE / "calculator.js").read_text() if calculator else ""
-            html = process(html, build_runtime_js(products, site, strings, extra_js))
-            if calculator or (lang == "zh" and name == "san-pham"):
-                html = add_bag_quote(html, name)
-                if 'href="#bag-quote"' not in html and name == "index":
-                    raise ValueError("中文首页缺少按尺寸报价入口")
-                marker = 'id="bag-quote"' if calculator else 'href="lien-he.html#bag-quote"'
-                if marker not in html:
-                    raise ValueError(f"未找到报价计算器的插入位置: {lang}/{name}")
+            html = process(html, build_runtime_js(products if lang != "zh" else None, site, strings))
             (OUT / lang / f"{name}.html").write_text(html)
         print(f"  {lang}/ ({len(PAGES)} pages)")
 
+    from storefront.site import build
+    build(OUT)
     for asset in ("products", "factory", "showcase"):
         asset_dir = ROOT / "public" / asset
         if asset_dir.is_dir():

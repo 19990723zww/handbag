@@ -1,0 +1,46 @@
+<svg aria-hidden="true" viewBox="30 30 145 130"><path
+    fill="#1e3c2c"
+    d="M35 151
+       V49
+       L47 38
+       H59
+       L115 103
+       V44
+       H135
+       V153
+       H116
+       L57 85
+       V151Z"/>
+
+  <!-- Diagonal folded surface -->
+  <path
+    fill="#335a43"
+    d="M57 49
+       L116 115
+       V143
+       L57 78Z"/>
+
+  <!-- Interlocking F ribbon -->
+  <path
+    fill="#1e3c2c"
+    d="M104 42
+       H158
+       L170 54
+       L158 65
+       H124
+       V93
+       H155
+       V112
+       H124
+       V153
+       H104Z"/>
+
+  <!-- Gold crossover -->
+  <path
+    fill="#b8aa76"
+    d="M104 93
+       H124
+       V112
+       H104Z"/>
+
+  </svg>

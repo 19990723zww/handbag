@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { site } from "@/data/site";
+import { contactFor } from "@/data/site";
 import { locales, localeLabels, type Dictionary, type Locale } from "@/dictionaries";
-import ZaloIcon from "@/components/ZaloIcon";
+import ChatButton from "@/components/ChatButton";
 
 type HeaderProps = {
   lang: Locale;
@@ -57,7 +57,7 @@ export default function Header({ lang, nav }: HeaderProps) {
             </svg>
           </span>
           <span className="whitespace-nowrap text-base font-extrabold tracking-tight text-forest sm:text-lg">
-            {site.name}
+            {contactFor(lang).brand}
           </span>
         </Link>
 
@@ -74,15 +74,13 @@ export default function Header({ lang, nav }: HeaderProps) {
             </Link>
           ))}
           {langSwitcher}
-          <a
-            href={site.zaloUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 rounded-full bg-zalo px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-zalo-dark"
+          <ChatButton
+            lang={lang}
+            iconClassName="h-4 w-4"
+            className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold"
           >
-            <ZaloIcon className="h-4 w-4 [--zalo-icon-text:#0068ff]" />
             {nav.chatZalo}
-          </a>
+          </ChatButton>
         </nav>
 
         <div className="flex items-center gap-2 lg:hidden">
@@ -119,15 +117,12 @@ export default function Header({ lang, nav }: HeaderProps) {
               {item.label}
             </Link>
           ))}
-          <a
-            href={site.zaloUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 flex items-center justify-center gap-2 rounded-full bg-zalo py-3 font-semibold text-white"
+          <ChatButton
+            lang={lang}
+            className="mt-4 flex w-full items-center justify-center gap-2 rounded-full py-3 font-semibold"
           >
-            <ZaloIcon className="h-5 w-5 [--zalo-icon-text:#0068ff]" />
             {nav.chatZaloNow}
-          </a>
+          </ChatButton>
         </nav>
       )}
     </header>

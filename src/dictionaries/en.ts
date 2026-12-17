@@ -9,6 +9,7 @@ export const en: typeof vi = {
   currency: "₫",
   perUnit: "/pc",
   unitWord: "pcs",
+  showPrices: true,
 
   meta: {
     defaultTitle: "Custom printed non-woven bags at factory prices",
@@ -174,6 +175,18 @@ export const en: typeof vi = {
       ["Production & delivery", "7–14 days, delivered nationwide"],
     ],
     viewProcess: "See the full process →",
+    factoryHeading: "Inside our factory",
+    factorySub: "Production lines, sewing workshop and warehouse — all photographed on site.",
+    factoryLink: "Learn more about the factory →",
+    factoryShots: [
+      "Sewing workshop — finishing every bag",
+      "Automated bag production line",
+      "Automatic cutting & heat-press machine",
+      "Printed non-woven fabric warehouse",
+      "Fabric roll on the printing line",
+      "Piece-by-piece quality inspection",
+      "Equipment & assembly workshop",
+    ],
     ctaHeading: "Send your logo today — mockup within 3 working days",
     ctaSub: "Free quote, no strings attached. Chat directly with the factory — no sales middlemen.",
     ctaZaloFull: "Chat on Zalo: {phone}",
@@ -204,6 +217,18 @@ export const en: typeof vi = {
     undecidedProcess: "See how to order",
     examplesTitle: "Ready-to-print patterns",
     examplesNote: "Full-color heat-transfer printing with all-over patterns — pick a ready design or send your own.",
+    showcaseHeading: "Real product photos",
+    showcaseSub: "Finished bags from our factory — colors and fabric exactly as shown.",
+    showcaseAlts: [
+      "Pink bag with HELLO print for fashion shops",
+      "Green bow-print bag held by a customer",
+      "Premium brown woven-texture bag",
+      "Large green tote photographed on the street",
+      "Red and green bags handed to a customer",
+      "Set of three green bags with bear print",
+      "Dark brown bags in a minimalist style",
+      "Sage-green bag set with custom print",
+    ],
   },
 
   processPage: {
@@ -264,7 +289,7 @@ export const en: typeof vi = {
   aboutPage: {
     eyebrow: "About {name}",
     heading: "We are the factory — not a reseller",
-    sub: "Since {year}, {name} has manufactured non-woven bags at its own factory. You work straight with the people running the machines: true factory prices, fast revisions, accountable down to the last bag.",
+    sub: "{name} manufactures non-woven bags at its own factory. You work straight with the people running the machines: true factory prices, fast revisions, accountable down to the last bag.",
     stats: [
       ["10+", "years making non-woven bags"],
       ["50,000", "bags / month max capacity"],

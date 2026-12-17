@@ -4,7 +4,7 @@ import "../globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
-import { site } from "@/data/site";
+import { site, titleBrand, contactFor } from "@/data/site";
 import { getDictionary, isLocale, langAlternates, locales } from "@/dictionaries";
 
 const beVietnam = Be_Vietnam_Pro({
@@ -32,8 +32,8 @@ export async function generateMetadata({
   return {
     metadataBase: new URL(site.domain),
     title: {
-      default: `${dict.meta.defaultTitle} | ${site.name}`,
-      template: `%s | ${site.name}`,
+      default: `${dict.meta.defaultTitle} | ${titleBrand(lang)}`,
+      template: `%s | ${titleBrand(lang)}`,
     },
     description: dict.meta.defaultDesc,
     keywords: dict.meta.keywords,
@@ -41,7 +41,7 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       locale: dict.meta.ogLocale,
-      siteName: site.name,
+      siteName: contactFor(lang).brand,
       title: dict.meta.defaultTitle,
       description: dict.meta.defaultDesc,
     },
@@ -57,24 +57,25 @@ export default async function RootLayout({
   params: LangParams;
 }) {
   const { lang: langParam } = await params;
-  const lang = isLocale(langParam) ? langParam : "vi";
+  const lang = isLocale(langParam) ? langParam : "zh";
   const dict = getDictionary(lang);
+  const c = contactFor(lang);
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    name: site.legalName,
+    name: c.legalName,
     description: dict.meta.defaultDesc,
-    telephone: site.phone,
-    email: site.email,
+    telephone: c.phone,
+    ...(c.email && { email: c.email }),
     url: `${site.domain}/${lang}`,
     address: {
       "@type": "PostalAddress",
-      streetAddress: site.address,
-      addressLocality: "Ho Chi Minh City",
-      addressCountry: "VN",
+      streetAddress: c.address,
+      addressLocality: c.locality,
+      addressCountry: c.country,
     },
-    priceRange: "₫₫",
+    ...(c.country === "VN" && { priceRange: "₫₫" }),
   };
 
   return (
